@@ -106,3 +106,24 @@ Open the URL on the phone → the install banner appears → تثبيت (Android
 - **Uploads on a free instance** are slow and can time out on large files. Videos should be compressed before upload (a 10-minute 1080p lesson is ~300 MB uncompressed).
 - **No absolute local paths** in the code: everything is resolved from the app folder or from `DATA_DIR`/`MEDIA_DIR`, so it runs from any directory.
 - **HTTPS is required for the PWA.** Render gives it automatically; a plain HTTP host would break installation and the service worker.
+
+## Making it survive a restart on a free host
+
+Render's free plan wipes the disk on every deploy and every wake from sleep, so anything
+the teacher adds is lost. Set these three env vars to keep it, with no card and no new account:
+
+| var | what it is |
+| --- | --- |
+| `GH_TOKEN` | a GitHub token with `repo` scope, for the account that owns the private data repo |
+| `GH_DATA_REPO` | `owner/name` of a **private** repo that holds `db.json` |
+| `GH_RELEASE_ID` | the id of a release inside that repo; lesson videos are stored as its assets |
+
+How it behaves once set:
+- boot reads `db.json` from the repo; every admin save writes it back as a commit
+- an uploaded video becomes a release asset; the lesson keeps its asset id
+- playback is checked by us (code + subscription + signed link) and the bytes are streamed
+  from the release asset through the server, so the phone always gets `video/mp4`
+  (the storage serves a generic download type, which iPhone refuses to play)
+
+Bandwidth: the free instance includes 100 GB/month outbound, and every video view passes
+through it. A 60 MB lesson is ~1,600 full views a month.

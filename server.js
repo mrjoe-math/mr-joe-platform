@@ -4,6 +4,7 @@
    State lives in data/db.json (a real database replaces it in production).
 */
 const http = require('http');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -18,6 +19,70 @@ const DB_FILE = path.join(DATA_DIR, 'db.json');
 const SEED_FILE = path.join(ROOT, 'data', 'seed-db.json');
 const SECRET = process.env.APP_SECRET || crypto.randomBytes(32).toString('hex');
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'mrjoe2026';
+
+/* ---------- durable storage on a free private GitHub repo ----------
+   The free host wipes its disk on every restart. When these three are set, the
+   data file lives in a private repo and lesson videos live as release assets,
+   so nothing the teacher adds is lost, at zero cost and with no extra account.
+   GH_TOKEN        fine-grained/classic token with repo scope
+   GH_DATA_REPO    owner/name of the private repo that holds db.json
+   GH_RELEASE_ID   id of the release inside that repo that holds the videos   */
+const GH_TOKEN = process.env.GH_TOKEN || '';
+const GH_REPO = process.env.GH_DATA_REPO || '';
+const GH_RELEASE = process.env.GH_RELEASE_ID || '';
+const REMOTE = !!(GH_TOKEN && GH_REPO);
+
+function gh(method, apiPath, opts = {}) {
+  const { body, headers = {}, host = 'api.github.com' } = opts;
+  return new Promise((resolve, reject) => {
+    const payload = body === undefined ? null : (Buffer.isBuffer(body) ? body : Buffer.from(JSON.stringify(body)));
+    const req = https.request({
+      host, path: apiPath, method,
+      headers: Object.assign({
+        'Authorization': 'Bearer ' + GH_TOKEN,
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'mr-joe-platform',
+        'X-GitHub-Api-Version': '2022-11-28'
+      }, payload ? { 'Content-Type': 'application/json', 'Content-Length': payload.length } : {}, headers)
+    }, res => {
+      const chunks = [];
+      res.on('data', c => chunks.push(c));
+      res.on('end', () => {
+        const raw = Buffer.concat(chunks);
+        let parsed = null;
+        try { parsed = JSON.parse(raw.toString('utf8')); } catch (e) {}
+        resolve({ status: res.statusCode, headers: res.headers, json: parsed, raw });
+      });
+    });
+    req.on('error', reject);
+    if (payload) req.write(payload);
+    req.end();
+  });
+}
+
+let dbSha = null;
+async function loadDBRemote() {
+  const r = await gh('GET', `/repos/${GH_REPO}/contents/db.json`);
+  if (r.status !== 200 || !r.json || !r.json.content) return null;
+  dbSha = r.json.sha;
+  return JSON.parse(Buffer.from(r.json.content, 'base64').toString('utf8'));
+}
+async function saveDBRemote() {
+  const content = Buffer.from(JSON.stringify(db, null, 2)).toString('base64');
+  const put = sha => gh('PUT', `/repos/${GH_REPO}/contents/db.json`, {
+    body: { message: 'db update ' + new Date().toISOString(), content, branch: 'main', ...(sha ? { sha } : {}) }
+  });
+  let r = await put(dbSha);
+  if (r.status === 409) { // someone else wrote first: take the fresh sha and retry once
+    const cur = await gh('GET', `/repos/${GH_REPO}/contents/db.json`);
+    if (cur.status === 200 && cur.json) { dbSha = cur.json.sha; r = await put(dbSha); }
+  }
+  if ((r.status === 200 || r.status === 201) && r.json && r.json.content) {
+    dbSha = r.json.content.sha;
+    return true;
+  }
+  throw new Error('remote db save failed: HTTP ' + r.status + ' ' + (r.json && r.json.message ? r.json.message : ''));
+}
 
 function loadDB() {
   try { return JSON.parse(fs.readFileSync(DB_FILE, 'utf8')); }
@@ -40,7 +105,85 @@ try {
 } catch (e) {}
 let db = loadDB();
 try { if (!fs.existsSync(DB_FILE)) fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2)); } catch (e) {}
-function saveDB() { fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2)); }
+let remoteChain = Promise.resolve();
+function saveDB() {
+  try { fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2)); } catch (e) { console.error('local save failed:', e.message); }
+  if (!REMOTE) return Promise.resolve(true);
+  remoteChain = remoteChain
+    .then(() => saveDBRemote())
+    .catch(e => { console.error(e.message); return false; });
+  return remoteChain;
+}
+
+/* lesson videos: private release assets, handed to the browser as short-lived links */
+const assetCache = new Map();
+function assetUrl(id) {
+  const hit = assetCache.get(id);
+  if (hit && hit.exp > Date.now()) return Promise.resolve(hit.url);
+  return new Promise(resolve => {
+    const req = https.request({
+      host: 'api.github.com',
+      path: `/repos/${GH_REPO}/releases/assets/${id}`,
+      method: 'GET',
+      headers: { 'Authorization': 'Bearer ' + GH_TOKEN, 'Accept': 'application/octet-stream', 'User-Agent': 'mr-joe-platform' }
+    }, res => {
+      const loc = res.headers.location;
+      res.destroy();
+      if (!loc) return resolve(null);
+      assetCache.set(id, { url: loc, exp: Date.now() + 40 * 60 * 1000 });
+      resolve(loc);
+    });
+    req.on('error', () => resolve(null));
+    req.end();
+  });
+}
+/* serve a stored video through us so the phone always gets a real video/mp4
+   (the storage hands it out as a generic download, which iPhone refuses to play) */
+function proxyVideo(req, res, loc) {
+  const u = new URL(loc);
+  const headers = { 'User-Agent': 'mr-joe-platform' };
+  if (req.headers.range) headers.Range = req.headers.range;
+  const up = https.request({ host: u.hostname, path: u.pathname + u.search, method: 'GET', headers }, r => {
+    const h = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=3600' };
+    if (r.headers['content-length']) h['Content-Length'] = r.headers['content-length'];
+    if (r.headers['content-range']) h['Content-Range'] = r.headers['content-range'];
+    res.writeHead(r.statusCode || 200, h);
+    r.pipe(res);
+  });
+  up.on('error', () => { try { res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('الفيديو مش متاح دلوقتي'); } catch (e) {} });
+  req.on('close', () => { try { up.destroy(); } catch (e) {} });
+  up.end();
+}
+function uploadAsset(name, stream) {
+  const len = Number(stream.headers['content-length'] || 0);
+  const ext = path.extname(name).toLowerCase();
+  const type = ext === '.mp4' ? 'video/mp4' : ext === '.webm' ? 'video/webm'
+    : ext === '.m4v' ? 'video/x-m4v' : ext === '.mp3' ? 'audio/mpeg' : 'application/octet-stream';
+  return new Promise((resolve, reject) => {
+    const r = https.request({
+      host: 'uploads.github.com',
+      path: `/repos/${GH_REPO}/releases/${GH_RELEASE}/assets?name=${encodeURIComponent(name)}`,
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + GH_TOKEN,
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'mr-joe-platform',
+        'Content-Type': type,
+        'Content-Length': len
+      }
+    }, res => {
+      const chunks = [];
+      res.on('data', c => chunks.push(c));
+      res.on('end', () => {
+        let j = null;
+        try { j = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch (e) {}
+        resolve({ status: res.statusCode, json: j });
+      });
+    });
+    r.on('error', reject);
+    stream.pipe(r);
+  });
+}
 
 const sessions = new Map(); // token -> {role, name, courses, code, exp}
 const SESSION_HOURS = 24 * 30;
@@ -212,7 +355,7 @@ const server = http.createServer(async (req, res) => {
         price: Number(b.price) || 0,
         active: b.active !== false
       };
-      saveDB();
+      await saveDB();
       return json(res, 200, { id, course: db.courses[id] });
     }
     if (p === '/api/admin/lesson' && req.method === 'POST') {
@@ -225,10 +368,11 @@ const server = http.createServer(async (req, res) => {
         title: String(b.title || db.lessons[id]?.title || 'درس جديد'),
         course,
         file,
+        assetId: String(b.assetId || db.lessons[id]?.assetId || ''),
         duration: Number(b.duration) || 0,
         order: Number(b.order) || Object.keys(db.lessons).length + 1
       };
-      saveDB();
+      await saveDB();
       return json(res, 200, { id, lesson: db.lessons[id] });
     }
     if (p === '/api/admin/slots' && req.method === 'POST') {
@@ -246,12 +390,22 @@ const server = http.createServer(async (req, res) => {
         db.lessons[id] = { title: prefix + ' ' + order, course, file: '', duration: 0, order };
         made.push(id);
       }
-      saveDB();
+      await saveDB();
       return json(res, 200, { created: made.length, ids: made });
     }
     if (p === '/api/admin/upload' && req.method === 'PUT') {
       const name = String(url.searchParams.get('name') || '').replace(/[^A-Za-z0-9._-]/g, '');
       if (!name) return json(res, 400, { error: 'اسم ملف غلط' });
+      if (REMOTE && GH_RELEASE) {
+        const stored = Date.now().toString(36) + '-' + name;
+        try {
+          const up = await uploadAsset(stored, req);
+          if (up.status !== 201 || !up.json || !up.json.id) {
+            return json(res, 502, { error: 'الرفع على التخزين فشل (HTTP ' + up.status + ')' });
+          }
+          return json(res, 200, { file: stored, assetId: String(up.json.id), bytes: up.json.size || 0 });
+        } catch (e) { return json(res, 502, { error: e.message }); }
+      }
       const dest = path.join(MEDIA, name);
       const out = fs.createWriteStream(dest);
       let bytes = 0;
@@ -270,7 +424,7 @@ const server = http.createServer(async (req, res) => {
         expires: b.expires || '',
         created: new Date().toISOString().slice(0, 10)
       };
-      saveDB();
+      await saveDB();
       return json(res, 200, { code, record: db.codes[code] });
     }
     if (p === '/api/admin/code/expire' && req.method === 'POST') {
@@ -278,7 +432,7 @@ const server = http.createServer(async (req, res) => {
       const rec = db.codes[String(b.code || '').toUpperCase()];
       if (!rec) return json(res, 404, { error: 'الكود مش موجود' });
       rec.expires = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
-      saveDB();
+      await saveDB();
       return json(res, 200, { code: b.code, expires: rec.expires });
     }
     if (p === '/api/admin/code/delete' && req.method === 'POST') {
@@ -286,7 +440,7 @@ const server = http.createServer(async (req, res) => {
       const code = String(b.code || '').toUpperCase();
       if (!db.codes[code]) return json(res, 404, { error: 'الكود مش موجود' });
       delete db.codes[code];
-      saveDB();
+      await saveDB();
       return json(res, 200, { deleted: code });
     }
     return json(res, 404, { error: 'unknown admin route' });
@@ -304,6 +458,15 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
       return res.end('الرابط ده انتهى — افتح الدرس من المنصة');
     }
+    const lesson = db.lessons[id];
+    if (lesson && lesson.assetId && REMOTE) {
+      const loc = await assetUrl(lesson.assetId);
+      if (!loc) {
+        res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('الفيديو مش متاح دلوقتي — جرب تاني');
+      }
+      return proxyVideo(req, res, loc);
+    }
     return streamVideo(req, res, path.join(MEDIA, file));
   }
 
@@ -313,4 +476,21 @@ const server = http.createServer(async (req, res) => {
   serveStatic(res, filePath);
 });
 
-server.listen(PORT, () => console.log('مستر جو platform on http://localhost:' + PORT));
+(async () => {
+  if (REMOTE) {
+    try {
+      const remote = await loadDBRemote();
+      if (remote) {
+        db = remote;
+        try { fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2)); } catch (e) {}
+        console.log('data loaded from GitHub: ' + GH_REPO);
+      } else {
+        console.log('no remote data yet — seeding ' + GH_REPO);
+        await saveDB();
+      }
+    } catch (e) {
+      console.error('remote data load failed, starting from local copy:', e.message);
+    }
+  }
+  server.listen(PORT, () => console.log('مستر جو platform on http://localhost:' + PORT));
+})();
