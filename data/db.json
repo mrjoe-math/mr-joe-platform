@@ -1,0 +1,577 @@
+{
+  "courses": {
+    "prep3-term2": {
+      "title": "رياضيات — الصف الثالث الإعدادي — الترم الثاني",
+      "grade": "3 إعدادي",
+      "price": 100,
+      "active": true
+    },
+    "prep2-term2": {
+      "title": "رياضيات — الصف الثاني الإعدادي — الترم الثاني",
+      "grade": "2 إعدادي",
+      "price": 100,
+      "active": true
+    },
+    "revision": {
+      "title": "مراجعة ليلة الامتحان",
+      "grade": "مراجعة",
+      "price": 80,
+      "active": false
+    },
+    "p4-t2": {
+      "title": "رياضيات — الصف الرابع الابتدائي — الترم الثاني",
+      "grade": "4 ابتدائي",
+      "price": 100,
+      "active": true
+    },
+    "p5-t2": {
+      "title": "رياضيات — الصف الخامس الابتدائي — الترم الثاني",
+      "grade": "5 ابتدائي",
+      "price": 100,
+      "active": true
+    },
+    "p6-t2": {
+      "title": "رياضيات — الصف السادس الابتدائي — الترم الثاني",
+      "grade": "6 ابتدائي",
+      "price": 100,
+      "active": true
+    },
+    "prep1-t2": {
+      "title": "رياضيات — الصف الأول الإعدادي — الترم الثاني",
+      "grade": "1 إعدادي",
+      "price": 100,
+      "active": true
+    }
+  },
+  "lessons": {
+    "prep3-term2-l1": {
+      "title": "حل معادلة من الدرجة التانية بالتقسيم",
+      "course": "prep3-term2",
+      "file": "lesson-sample.mp4",
+      "duration": 44,
+      "order": 1
+    },
+    "p4-t2-s1": {
+      "title": "درس 1",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 1
+    },
+    "p4-t2-s2": {
+      "title": "درس 2",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 2
+    },
+    "p4-t2-s3": {
+      "title": "درس 3",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 3
+    },
+    "p4-t2-s4": {
+      "title": "درس 4",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 4
+    },
+    "p4-t2-s5": {
+      "title": "درس 5",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 5
+    },
+    "p4-t2-s6": {
+      "title": "درس 6",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 6
+    },
+    "p4-t2-s7": {
+      "title": "درس 7",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 7
+    },
+    "p4-t2-s8": {
+      "title": "درس 8",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 8
+    },
+    "p4-t2-s9": {
+      "title": "درس 9",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 9
+    },
+    "p4-t2-s10": {
+      "title": "درس 10",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 10
+    },
+    "p4-t2-s11": {
+      "title": "درس 11",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 11
+    },
+    "p4-t2-s12": {
+      "title": "درس 12",
+      "course": "p4-t2",
+      "file": "",
+      "duration": 0,
+      "order": 12
+    },
+    "p5-t2-s1": {
+      "title": "درس 1",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 1
+    },
+    "p5-t2-s2": {
+      "title": "درس 2",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 2
+    },
+    "p5-t2-s3": {
+      "title": "درس 3",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 3
+    },
+    "p5-t2-s4": {
+      "title": "درس 4",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 4
+    },
+    "p5-t2-s5": {
+      "title": "درس 5",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 5
+    },
+    "p5-t2-s6": {
+      "title": "درس 6",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 6
+    },
+    "p5-t2-s7": {
+      "title": "درس 7",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 7
+    },
+    "p5-t2-s8": {
+      "title": "درس 8",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 8
+    },
+    "p5-t2-s9": {
+      "title": "درس 9",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 9
+    },
+    "p5-t2-s10": {
+      "title": "درس 10",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 10
+    },
+    "p5-t2-s11": {
+      "title": "درس 11",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 11
+    },
+    "p5-t2-s12": {
+      "title": "درس 12",
+      "course": "p5-t2",
+      "file": "",
+      "duration": 0,
+      "order": 12
+    },
+    "p6-t2-s1": {
+      "title": "درس 1",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 1
+    },
+    "p6-t2-s2": {
+      "title": "درس 2",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 2
+    },
+    "p6-t2-s3": {
+      "title": "درس 3",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 3
+    },
+    "p6-t2-s4": {
+      "title": "درس 4",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 4
+    },
+    "p6-t2-s5": {
+      "title": "درس 5",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 5
+    },
+    "p6-t2-s6": {
+      "title": "درس 6",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 6
+    },
+    "p6-t2-s7": {
+      "title": "درس 7",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 7
+    },
+    "p6-t2-s8": {
+      "title": "درس 8",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 8
+    },
+    "p6-t2-s9": {
+      "title": "درس 9",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 9
+    },
+    "p6-t2-s10": {
+      "title": "درس 10",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 10
+    },
+    "p6-t2-s11": {
+      "title": "درس 11",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 11
+    },
+    "p6-t2-s12": {
+      "title": "درس 12",
+      "course": "p6-t2",
+      "file": "",
+      "duration": 0,
+      "order": 12
+    },
+    "prep1-t2-s1": {
+      "title": "درس 1",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 1
+    },
+    "prep1-t2-s2": {
+      "title": "درس 2",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 2
+    },
+    "prep1-t2-s3": {
+      "title": "درس 3",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 3
+    },
+    "prep1-t2-s4": {
+      "title": "درس 4",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 4
+    },
+    "prep1-t2-s5": {
+      "title": "درس 5",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 5
+    },
+    "prep1-t2-s6": {
+      "title": "درس 6",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 6
+    },
+    "prep1-t2-s7": {
+      "title": "درس 7",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 7
+    },
+    "prep1-t2-s8": {
+      "title": "درس 8",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 8
+    },
+    "prep1-t2-s9": {
+      "title": "درس 9",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 9
+    },
+    "prep1-t2-s10": {
+      "title": "درس 10",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 10
+    },
+    "prep1-t2-s11": {
+      "title": "درس 11",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 11
+    },
+    "prep1-t2-s12": {
+      "title": "درس 12",
+      "course": "prep1-t2",
+      "file": "",
+      "duration": 0,
+      "order": 12
+    },
+    "prep2-term2-s1": {
+      "title": "درس 1",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 1
+    },
+    "prep2-term2-s2": {
+      "title": "درس 2",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 2
+    },
+    "prep2-term2-s3": {
+      "title": "درس 3",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 3
+    },
+    "prep2-term2-s4": {
+      "title": "درس 4",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 4
+    },
+    "prep2-term2-s5": {
+      "title": "درس 5",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 5
+    },
+    "prep2-term2-s6": {
+      "title": "درس 6",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 6
+    },
+    "prep2-term2-s7": {
+      "title": "درس 7",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 7
+    },
+    "prep2-term2-s8": {
+      "title": "درس 8",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 8
+    },
+    "prep2-term2-s9": {
+      "title": "درس 9",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 9
+    },
+    "prep2-term2-s10": {
+      "title": "درس 10",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 10
+    },
+    "prep2-term2-s11": {
+      "title": "درس 11",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 11
+    },
+    "prep2-term2-s12": {
+      "title": "درس 12",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 12
+    },
+    "prep3-term2-s2": {
+      "title": "حل معادلة من الدرجة التانية بالتقسيم",
+      "course": "prep3-term2",
+      "file": "admin-1798295687915-lesson-sample.mp4",
+      "duration": 0,
+      "order": 2
+    },
+    "prep3-term2-s3": {
+      "title": "درس 3",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 3
+    },
+    "prep3-term2-s4": {
+      "title": "درس 4",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 4
+    },
+    "prep3-term2-s5": {
+      "title": "درس 5",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 5
+    },
+    "prep3-term2-s6": {
+      "title": "درس 6",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 6
+    },
+    "prep3-term2-s7": {
+      "title": "درس 7",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 7
+    },
+    "prep3-term2-s8": {
+      "title": "درس 8",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 8
+    },
+    "prep3-term2-s9": {
+      "title": "درس 9",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 9
+    },
+    "prep3-term2-s10": {
+      "title": "درس 10",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 10
+    },
+    "prep3-term2-s11": {
+      "title": "درس 11",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 11
+    },
+    "prep3-term2-s12": {
+      "title": "درس 12",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 12
+    },
+    "prep3-term2-s13": {
+      "title": "درس 13",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 13
+    }
+  },
+  "codes": {
+    "MJ-DEMO-2026": {
+      "name": "طالب تجريبي",
+      "courses": [
+        "prep3-term2"
+      ],
+      "expires": "2027-06-30",
+      "created": "2026-12-26"
+    },
+    "MJ-OLD-2025": {
+      "name": "اشتراك منتهي",
+      "courses": [
+        "prep3-term2"
+      ],
+      "expires": "2026-01-01",
+      "created": "2025-09-01"
+    }
+  }
+}

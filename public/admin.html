@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة مستر جو</title>
+<link rel="preload" href="/fonts/Cairo.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:'Cairo';src:url('/fonts/Cairo.ttf') format('truetype');font-weight:200 1000;font-display:swap}
+:root{--bg:#0b1020;--panel:#141b30;--panel2:#1b2440;--line:#27314f;--gold:#f5b524;--text:#eef2ff;--muted:#93a0c2;--green:#1f9d63;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--gold);color:#1a1200;display:grid;place-items:center;font-weight:900}
+h1{font-size:20px;margin:0}
+h2{font-size:17px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select,button{font-family:inherit;font-size:15px}
+input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+input[type=file]{padding:8px;background:transparent}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn{background:var(--gold);color:#1a1200}
+.btn2{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn3{background:transparent;color:var(--red);border:1px solid var(--red)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.ok{background:rgba(31,157,99,.18);color:#4ade80;border:1px solid rgba(74,222,128,.35)}
+.bad{background:rgba(192,57,43,.18);color:#f87171;border:1px solid rgba(248,113,113,.35)}
+.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.5px}
+.msg{margin-top:10px;font-size:13px;min-height:20px}
+.msg.err{color:#f87171}.msg.good{color:#4ade80}
+.hidden{display:none}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:9px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:14px;font-weight:700}
+.tab.on{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+.thumb{width:64px;height:36px;border-radius:6px;background:#000;object-fit:cover}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">جو</div>
+      <div><h1>لوحة التحكم</h1><p class="sub">مستر جو — منصة الرياضيات</p></div>
+    </div>
+    <div id="hdr-actions" class="hidden">
+      <button class="btn2" id="logout">خروج</button>
+    </div>
+  </header>
+
+  <!-- login -->
+  <section class="card" id="login-card">
+    <h2>دخول الأدمن</h2>
+    <label for="pw">باسورد الأدمن</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div style="margin-top:14px"><button class="btn" id="login-btn">دخول</button></div>
+    <div class="msg" id="login-msg"></div>
+    <p class="hint">الباسورد بيتغير من متغير البيئة ADMIN_PASSWORD على السيرفر.</p>
+  </section>
+
+  <!-- app -->
+  <div id="app" class="hidden">
+    <div class="tabs">
+      <div class="tab on" data-tab="lessons">الدروس</div>
+      <div class="tab" data-tab="courses">الكورسات والأسعار</div>
+      <div class="tab" data-tab="codes">أكواد الطلبة</div>
+      <div class="tab" data-tab="wa">رسايل الواتساب</div>
+    </div>
+
+    <!-- lessons -->
+    <section class="card" data-panel="lessons">
+      <h2>إضافة درس</h2>
+      <div class="row">
+        <div>
+          <label for="l-course">الكورس</label>
+          <select id="l-course"></select>
+        </div>
+        <div>
+          <label for="l-title">عنوان الدرس</label>
+          <input id="l-title" placeholder="مثال: التحليل بالتقسيم — تدريب">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="l-file">ملف الفيديو (رفع من الجهاز)</label>
+          <input id="l-file" type="file" accept="video/mp4">
+          <p class="hint">بيترفع على السيرفر ويتحفظ في مجلد media.</p>
+        </div>
+        <div>
+          <label for="l-existing">أو اسم ملف موجود في media</label>
+          <input id="l-existing" placeholder="lesson-sample.mp4" class="mono">
+        </div>
+      </div>
+      <div class="row">
+        <div><label for="l-order">الترتيب</label><input id="l-order" type="number" min="1" value="2"></div>
+        <div><label for="l-dur">المدة بالثواني</label><input id="l-dur" type="number" min="0" value="44"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+        <button class="btn" id="lesson-save">حفظ الدرس</button>
+        <button class="btn2 hidden" id="lesson-reset">درس جديد</button>
+        <span class="msg" id="lesson-msg"></span>
+        <span class="hint mono" id="lesson-edit-note"></span>
+      </div>
+      <h2 style="margin-top:26px">توليد خانات دروس للكورس</h2>
+      <p class="hint">بيفتح خانات مرقّمة بالترتيب من غير فيديو. بعد كده بتفتح الخانة، تكتب عنوان الدرس، وترفع الفيديو.</p>
+      <div class="row">
+        <div><label for="sl-count">عدد الخانات</label><input id="sl-count" type="number" min="1" max="40" value="12"></div>
+        <div><label for="sl-prefix">اسم الخانة</label><input id="sl-prefix" value="درس"></div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+        <button class="btn2" id="slots-make">توليد في الكورس المختار</button>
+        <span class="msg" id="slots-msg"></span>
+      </div>
+
+      <h2 style="margin-top:26px">الدروس الحالية</h2>
+      <table id="lessons-table"><thead><tr><th>الدرس</th><th>الكورس</th><th>الملف</th><th>الترتيب</th><th>الحالة</th><th></th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <!-- courses -->
+    <section class="card hidden" data-panel="courses">
+      <h2>سعر الكورس</h2>
+      <div class="row">
+        <div><label for="c-id">الكورس</label><select id="c-id"></select></div>
+        <div><label for="c-price">السعر (جنيه)</label><input id="c-price" type="number" min="0" step="5"></div>
+      </div>
+      <div class="row">
+        <div><label for="c-title">اسم الكورس</label><input id="c-title"></div>
+        <div><label for="c-grade">الصف</label><input id="c-grade"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+        <button class="btn" id="course-save">حفظ الكورس</button>
+        <span class="msg" id="course-msg"></span>
+      </div>
+      <h2 style="margin-top:24px">كورس جديد</h2>
+      <div class="row">
+        <div><label for="c-new">اسم الكورس بالإنجليزي (لينك)</label><input id="c-new" class="mono" placeholder="p4-t2"></div>
+        <div><label for="c-new-title">اسم الكورس بالعربي</label><input id="c-new-title" placeholder="رياضيات — الصف الرابع الابتدائي — الترم الثاني"></div>
+      </div>
+      <div class="row">
+        <div><label for="c-new-grade">الصف</label><input id="c-new-grade" placeholder="4 ابتدائي"></div>
+        <div><label for="c-new-price">السعر (جنيه)</label><input id="c-new-price" type="number" min="0" value="100"></div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+        <button class="btn2" id="course-create">إضافة الكورس</button>
+        <span class="msg" id="course-new-msg"></span>
+      </div>
+      <h2 style="margin-top:22px">الكورسات الحالية</h2>
+      <table id="courses-table"><thead><tr><th>الكورس</th><th>الصف</th><th>السعر</th><th>عدد الدروس</th><th></th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <!-- codes -->
+    <section class="card hidden" data-panel="codes">
+      <h2>إصدار كود طالب</h2>
+      <div class="row">
+        <div><label for="k-name">اسم الطالب</label><input id="k-name" placeholder="مثال: أحمد محمود"></div>
+        <div><label for="k-code">الكود (سيبه فاضي لتوليده)</label><input id="k-code" class="mono" placeholder="MJ-XXXX"></div>
+      </div>
+      <div class="row">
+        <div><label for="k-course">الكورس</label><select id="k-course"></select></div>
+        <div><label for="k-exp">ينتهي في</label><input id="k-exp" type="date"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+        <button class="btn" id="code-save">إصدار الكود</button>
+        <span class="msg" id="code-msg"></span>
+      </div>
+      <h2 style="margin-top:22px">الأكواد</h2>
+      <table id="codes-table"><thead><tr><th>الكود</th><th>الطالب</th><th>الكورس</th><th>ينتهي</th><th>الحالة</th><th></th></tr></thead><tbody></tbody></table>
+    </section>
+    <!-- whatsapp -->
+    <section class="card hidden" data-panel="wa">
+      <h2>رسالة جاهزة لكل صف</h2>
+      <p class="hint">انسخ الرسالة، غيّر اللينك لما يكون عندك عنوان للمنصة، وابعت منها في قناة الصف.</p>
+      <div id="wa-list"></div>
+
+      <h2 style="margin-top:26px">خطوات عمل قناة لكل صف (صفحة واحدة)</h2>
+      <ol style="padding-inline-start:20px;line-height:2">
+        <li>افتح واتساب، روح على <b>التحديثات</b> (Updates)، واضغط علامة <b>+</b> وبعدين <b>قناة جديدة</b>.</li>
+        <li>اسم القناة: <b>مستر جو — رياضيات [الصف] — الترم التاني</b>. خلي اسم كل صف واضح، عشان الأب يعرف إنه في المكان الصح.</li>
+        <li>الوصف: «دروس رياضيات [الصف] مع مستر جو. هنا مواعيد الدروس والمذكرات، والشرح على المنصة بكود.»</li>
+        <li>أول بوست في القناة: الرسالة الجاهزة اللي فوق (نفس الصف)، وهي فيها اللينك.</li>
+        <li>ثبّت رسالة فيها اللينك: افتح الرسالة، من القائمة اختار <b>تثبيت</b>. دي اللي أي حد جديد بيشوفها أول ما يدخل.</li>
+        <li>اللينك بيحط في تلات حتت: أول بوست، والرسالة المثبتة، وحالة الواتساب (Status) أول أسبوع.</li>
+        <li>القناة للإعلانات بس. أي سؤال أو تحويل فلوس يبقى على الواتساب الخاص، مش في القناة.</li>
+        <li>لو عايز تعرف العدد: صفحة القناة بتوريك عدد المتابعين، من غير ما تشوف أرقامهم.</li>
+      </ol>
+      <p class="hint">لينك المنصة دلوقتي <span class="mono">http://localhost:8080</span> على جهازك. لما يبقى ليه عنوان عام، استبدله في نفس الرسالة والمثبت.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const api = async (path, opts = {}) => {
+  const r = await fetch(path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts));
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || ('HTTP ' + r.status));
+  return data;
+};
+const say = (el, text, good) => { el.textContent = text; el.className = 'msg ' + (good ? 'good' : 'err'); };
+const today = () => new Date().toISOString().slice(0, 10);
+let state = { courses: {}, lessons: {}, codes: {} };
+
+async function refresh() {
+  state = await api('/api/admin/state');
+  renderCourses(); renderLessons(); renderCodes(); fillSelects(); renderWA();
+}
+function renderWA() {
+  const list = document.getElementById('wa-list');
+  if (!list) return;
+  const courses = Object.entries(state.courses).filter(([, c]) => c.active !== false);
+  list.innerHTML = courses.map(([id, c]) => {
+    const grade = c.grade || c.title;
+    const msg = 'أهلاً بيكم في قناة مستر جو — رياضيات ' + grade + ' — الترم التاني.\n\n'
+      + 'هنا بننزل: مواعيد الدروس الجديدة، وملفات المذكرات، وأي تغيير في المواعيد.\n'
+      + 'الشرح نفسه على المنصة: كل درس فيديو، والسبورة بتفضل قدام ابنك خطوة بخطوة.\n\n'
+      + 'الاشتراك بكود: ابعتلي رسالة على الواتساب، وبعد التحويل بيوصلك كود بيدخل بيه ابنك من اللينك:\n'
+      + 'http://localhost:8080\n\n'
+      + 'القناة للإعلانات، والأسئلة على الواتساب.';
+    return '<div style="border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--panel2)">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">'
+      + '<b>' + grade + '</b>'
+      + '<button class="btn2" data-copy="' + id + '" style="padding:6px 12px;font-size:12px">نسخ الرسالة</button></div>'
+      + '<pre data-msg="' + id + '" style="white-space:pre-wrap;font-family:inherit;margin:0;font-size:14px;line-height:1.9">' + msg + '</pre></div>';
+  }).join('');
+  list.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+    const pre = list.querySelector('[data-msg="' + b.dataset.copy + '"]');
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      b.textContent = 'اتنسخت ✓';
+      setTimeout(() => { b.textContent = 'نسخ الرسالة'; }, 1800);
+    } catch (e) { b.textContent = 'انسخ يدوي'; }
+  });
+}
+
+function fillSelects() {
+  const courses = Object.entries(state.courses);
+  const opts = courses.map(([id, c]) => `<option value="${id}">${c.title} — ${c.grade}</option>`).join('');
+  ['#l-course', '#k-course'].forEach(sel => { const v = $(sel).value; $(sel).innerHTML = opts; if (v) $(sel).value = v; });
+  const cid = $('#c-id'); const prev = cid.value; cid.innerHTML = opts; if (prev) cid.value = prev;
+  if (cid.value) loadCourseForm();
+}
+function loadCourseForm() {
+  const c = state.courses[$('#c-id').value]; if (!c) return;
+  $('#c-title').value = c.title; $('#c-grade').value = c.grade; $('#c-price').value = c.price;
+}
+function renderCourses() {
+  const tb = $('#courses-table tbody');
+  tb.innerHTML = Object.entries(state.courses).map(([id, c]) => {
+    const n = Object.values(state.lessons).filter(l => l.course === id).length;
+    const hidden = c.active === false;
+    return `<tr${hidden ? ' style="opacity:.45"' : ''}><td>${c.title}<div class="hint mono">${id}</div></td><td>${c.grade}</td><td>${c.price} ج</td><td>${n}</td>
+      <td><button class="btn2" data-toggle="${id}" style="padding:6px 10px;font-size:12px">${hidden ? 'إظهار' : 'إخفاء'}</button></td></tr>`;
+  }).join('') || '<tr><td colspan="5" style="color:#93a0c2">مفيش كورسات</td></tr>';
+  tb.querySelectorAll('[data-toggle]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.toggle, c = state.courses[id];
+    await api('/api/admin/course', { method: 'POST', body: JSON.stringify({
+      id, title: c.title, grade: c.grade, price: c.price, active: c.active === false
+    }) });
+    await refresh();
+  });
+}
+function renderLessons() {
+  const tb = $('#lessons-table tbody');
+  tb.innerHTML = Object.entries(state.lessons)
+    .sort((a, b) => (a[1].order || 0) - (b[1].order || 0))
+    .map(([id, l]) => `<tr><td>${l.title}<div class="hint mono">${id}</div></td>
+      <td>${state.courses[l.course]?.title || l.course}</td>
+      <td class="mono">${l.file || '—'}</td>
+      <td>${l.order || ''}</td>
+      <td><span class="pill ${l.file ? 'ok' : 'bad'}">${l.file ? 'جاهز' : 'فاضي'}</span></td>
+      <td><button class="btn2" data-edit="${id}" style="padding:6px 10px;font-size:12px">تعديل</button></td></tr>`)
+    .join('') || '<tr><td colspan="6" style="color:#93a0c2">مفيش دروس</td></tr>';
+  tb.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editLesson(b.dataset.edit));
+}
+
+let editingId = null;
+function editLesson(id) {
+  const l = state.lessons[id];
+  if (!l) return;
+  editingId = id;
+  $('#l-course').value = l.course;
+  $('#l-title').value = l.title;
+  $('#l-order').value = l.order || '';
+  $('#l-dur').value = l.duration || '';
+  $('#l-existing').value = l.file || '';
+  $('#l-file').value = '';
+  $('#lesson-save').textContent = 'حفظ التعديلات';
+  $('#lesson-reset').classList.remove('hidden');
+  $('#lesson-edit-note').textContent = 'بتعدّل: ' + id;
+  $('#l-title').focus();
+}
+function newLesson() {
+  editingId = null;
+  $('#l-title').value = ''; $('#l-existing').value = ''; $('#l-file').value = '';
+  $('#l-dur').value = '44';
+  $('#lesson-save').textContent = 'حفظ الدرس';
+  $('#lesson-reset').classList.add('hidden');
+  $('#lesson-edit-note').textContent = '';
+}
+function renderCodes() {
+  const tb = $('#codes-table tbody');
+  const rows = Object.entries(state.codes).map(([code, c]) => {
+    const expired = c.expires && new Date(c.expires) < new Date();
+    const courses = (c.courses || []).map(id => state.courses[id]?.title || id).join('، ');
+    return `<tr><td class="mono">${code}</td><td>${c.name}</td><td>${courses}</td><td>${c.expires || '—'}</td>
+      <td><span class="pill ${expired ? 'bad' : 'ok'}">${expired ? 'منتهي' : 'شغّال'}</span></td>
+      <td style="white-space:nowrap">
+        ${expired ? '' : `<button class="btn2" data-expire="${code}" style="padding:6px 10px;font-size:12px">إنهاء</button>`}
+        <button class="btn3" data-del="${code}" style="padding:6px 10px;font-size:12px">حذف</button>
+      </td></tr>`;
+  }).join('');
+  tb.innerHTML = rows || '<tr><td colspan="6" style="color:#93a0c2">مفيش أكواد</td></tr>';
+  tb.querySelectorAll('[data-expire]').forEach(b => b.onclick = async () => {
+    await api('/api/admin/code/expire', { method: 'POST', body: JSON.stringify({ code: b.dataset.expire }) });
+    await refresh();
+  });
+  tb.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    await api('/api/admin/code/delete', { method: 'POST', body: JSON.stringify({ code: b.dataset.del }) });
+    await refresh();
+  });
+}
+
+/* login */
+$('#login-btn').onclick = async () => {
+  try {
+    await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) });
+    await enter();
+  } catch (e) { say($('#login-msg'), e.message, false); }
+};
+$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#login-btn').click(); });
+$('#logout').onclick = async () => { await api('/api/admin/logout', { method: 'POST' }); location.reload(); };
+
+async function enter() {
+  $('#login-card').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  $('#hdr-actions').classList.remove('hidden');
+  await refresh();
+}
+
+/* tabs */
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+  document.querySelectorAll('[data-panel]').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== t.dataset.tab));
+});
+
+/* lesson save */
+$('#lesson-save').onclick = async () => {
+  const msg = $('#lesson-msg');
+  try {
+    let file = $('#l-existing').value.trim();
+    const f = $('#l-file').files[0];
+    if (f) {
+      say(msg, 'بيرفع الفيديو...', true);
+      const name = 'admin-' + Date.now() + '-' + f.name.replace(/[^A-Za-z0-9._-]/g, '');
+      const r = await fetch('/api/admin/upload?name=' + encodeURIComponent(name), { method: 'PUT', body: f });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'فشل الرفع');
+      file = d.file;
+      say(msg, 'اترفع: ' + file + ' (' + Math.round(d.bytes / 1024) + ' كيلو)', true);
+    }
+    const res = await api('/api/admin/lesson', { method: 'POST', body: JSON.stringify({
+      id: editingId || undefined,
+      course: $('#l-course').value, title: $('#l-title').value, file,
+      order: $('#l-order').value, duration: $('#l-dur').value
+    }) });
+    say(msg, 'اتحفظ الدرس: ' + res.id, true);
+    newLesson();
+    await refresh();
+  } catch (e) { say(msg, e.message, false); }
+};
+
+/* new course */
+$('#course-create').onclick = async () => {
+  const msg = $('#course-new-msg');
+  try {
+    const res = await api('/api/admin/course', { method: 'POST', body: JSON.stringify({
+      id: $('#c-new').value, title: $('#c-new-title').value, grade: $('#c-new-grade').value,
+      price: $('#c-new-price').value
+    }) });
+    say(msg, 'اتعمل الكورس: ' + res.id, true);
+    $('#c-new').value = ''; $('#c-new-title').value = ''; $('#c-new-grade').value = '';
+    await refresh();
+    $('#c-id').value = res.id; loadCourseForm();
+  } catch (e) { say(msg, e.message, false); }
+};
+
+/* slot generator */
+$('#slots-make').onclick = async () => {
+  const msg = $('#slots-msg');
+  try {
+    const res = await api('/api/admin/slots', { method: 'POST', body: JSON.stringify({
+      course: $('#l-course').value, count: $('#sl-count').value, prefix: $('#sl-prefix').value
+    }) });
+    say(msg, 'اتعملت ' + res.created + ' خانة في ' + $('#l-course').value, true);
+    await refresh();
+  } catch (e) { say(msg, e.message, false); }
+};
+$('#lesson-reset').onclick = newLesson;
+
+/* course save */
+$('#c-id').onchange = loadCourseForm;
+$('#course-save').onclick = async () => {
+  const msg = $('#course-msg');
+  try {
+    await api('/api/admin/course', { method: 'POST', body: JSON.stringify({
+      id: $('#c-id').value, title: $('#c-title').value, grade: $('#c-grade').value, price: $('#c-price').value
+    }) });
+    say(msg, 'اتحفظ السعر', true);
+    await refresh();
+  } catch (e) { say(msg, e.message, false); }
+};
+
+/* code save */
+$('#code-save').onclick = async () => {
+  const msg = $('#code-msg');
+  try {
+    const res = await api('/api/admin/code', { method: 'POST', body: JSON.stringify({
+      name: $('#k-name').value || 'طالب', code: $('#k-code').value.trim().toUpperCase(),
+      courses: [$('#k-course').value], expires: $('#k-exp').value || ''
+    }) });
+    say(msg, 'الكود: ' + res.code, true);
+    $('#k-name').value = ''; $('#k-code').value = '';
+    await refresh();
+  } catch (e) { say(msg, e.message, false); }
+};
+
+$('#k-exp').value = today();
+api('/api/admin/state').then(() => enter()).catch(() => {});
+</script>
+</body>
+</html>

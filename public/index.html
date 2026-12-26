@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مستر جو">
+<title>منصة مستر جو — الرياضيات ببساطة</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="/">
+      <span class="mark">جو</span>
+      <span>مستر جو<small>منصة الرياضيات</small></span>
+    </a>
+    <nav class="main">
+      <a href="#courses">الكورسات</a>
+      <a href="#how">إزاي تشترك</a>
+      <a href="#faq">أسئلة شائعة</a>
+    </nav>
+    <a class="btn btn-gold" href="#login" style="margin-inline-start:auto">دخول الطلاب</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1>الرياضيات <em>خطوة بخطوة</em>،<br>وكل حل قدامك في صورة واحدة</h1>
+      <p class="lead">
+        شرح بصوت مستر جو، والسبورة بتتبني قدامك: كل خطوة تفضل مكتوبة لحد ما نوصل لآخر الحل.
+        فيديو، مذكرة، واجب — كله في مكان واحد.
+      </p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#courses">شوف الكورسات</a>
+        <a class="btn btn-ghost" href="#login">عندي كود دخول</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statLessons">—</b><span>درس مسجّل</span></div>
+        <div class="stat"><b id="statGrades">—</b><span>صفوف دراسية</span></div>
+        <div class="stat"><b>24/7</b><span>متاح من الموبايل</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="thumb">
+        <img src="/assets/board.jpg" alt="سبورة الدرس">
+        <div class="play-pill"><span><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#1b1300"><path d="M8 5v14l11-7z"/></svg></span></div>
+      </div>
+      <h4>حل معادلة بالتقسيم — الصف الثالث الإعدادي</h4>
+      <div class="meta">الدرس الأول · 12 دقيقة · سبورة ثابتة مع الشرح</div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="sec-head">
+      <div>
+        <h2>الكورسات المتاحة</h2>
+        <p>كل كورس فيه دروس مرتبة بالفيديو، والملفات بتنزل مع الدروس أول بأول</p>
+      </div>
+    </div>
+    <div class="courses" id="courseList"></div>
+  </section>
+
+  <section id="how">
+    <div class="sec-head">
+      <div>
+        <h2>إزاي تشترك؟</h2>
+        <p>ثلاث خطوات، ومفيش تعقيد</p>
+      </div>
+    </div>
+    <div class="login-grid">
+
+      <div class="card faq">
+        <details open>
+          <summary>1. اختار الكورس</summary>
+          <p>افتح صفحة الكورس وشوف الدروس المتاحة قبل ما تشترك.</p>
+        </details>
+        <details open>
+          <summary>2. حوّل الاشتراك</summary>
+          <p>فودافون كاش أو إنستاباي على رقم مستر جو، وابعت صورة التحويل على واتساب.</p>
+        </details>
+        <details open>
+          <summary>3. استلم الكود وادخل</summary>
+          <p>هيوصلك كود دخول خاص بيك. تكتبه هنا وتفتح كل دروس الكورس على طول.</p>
+        </details>
+      </div>
+
+      <div class="card" id="login">
+        <h3>دخول الطلاب</h3>
+        <p class="hint">اكتب الكود اللي وصلك من مستر جو</p>
+        <form id="loginForm">
+          <label class="f" for="code">كود الدخول</label>
+          <input class="f" id="code" name="code" placeholder="MJ-XXXX-XXXX" autocomplete="off" dir="ltr">
+          <button class="btn btn-gold" style="width:100%;margin-top:16px" type="submit">دخول</button>
+          <div class="msg" id="loginMsg"></div>
+        </form>
+        <p class="hint" style="margin-top:14px;font-size:12px">
+          الكود بيشتغل على جهازين بس. لو نسيت الكود كلّم مستر جو.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><div><h2>أسئلة شائعة</h2></div></div>
+    <div class="card faq">
+      <details><summary>الفيديوهات بتتحمّل؟</summary><p>لأ. الفيديو بيتشغّل على المنصة بس، وكل مشاهدة بتتطلب تسجيل دخول. ده بيحمي شغل مستر جو.</p></details>
+      <details><summary>ينفع أفتح من الموبايل؟</summary><p>أيوه، المنصة متظبطة للموبايل أول حاجة.</p></details>
+      <details><summary>لو النت قطع؟</summary><p>الفيديو بيقف وبيكمّل من نفس المكان لما ترجع تفتحه.</p></details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot-inner">
+    <div>© 2026 مستر جو — كل الحقوق محفوظة</div>
+    <div>اتعملت عشان الطالب يفهم، مش يحفظ</div>
+  </div>
+</footer>
+
+<script src="/assets/app.js"></script>
+<script src="/assets/pwa.js"></script>
+</body>
+</html>

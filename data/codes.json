@@ -1,0 +1,4 @@
+{
+  "MJ-DEMO-2026": { "name": "طالب تجريبي", "courses": ["prep3-term2"], "expires": "2027-06-30" },
+  "MJ-OLD-2025": { "name": "اشتراك منتهي", "courses": ["prep3-term2"], "expires": "2026-01-01" }
+}
