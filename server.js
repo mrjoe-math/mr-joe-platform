@@ -63,7 +63,10 @@ function gh(method, apiPath, opts = {}) {
 let dbSha = null;
 async function loadDBRemote() {
   const r = await gh('GET', `/repos/${GH_REPO}/contents/db.json`);
-  if (r.status !== 200 || !r.json || !r.json.content) return null;
+  // null means the repo really has no db.json yet (404). Anything else that goes wrong throws,
+  // so a failed read can never be mistaken for an empty repo and pushed back over live data.
+  if (r.status === 404) return null;
+  if (r.status !== 200 || !r.json || !r.json.content) throw new Error('remote db read failed: HTTP ' + r.status);
   dbSha = r.json.sha;
   return JSON.parse(Buffer.from(r.json.content, 'base64').toString('utf8'));
 }
@@ -106,9 +109,15 @@ try {
 let db = loadDB();
 try { if (!fs.existsSync(DB_FILE)) fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2)); } catch (e) {}
 let remoteChain = Promise.resolve();
+// stays false when the boot read failed: that run serves its local copy and never writes over the repo
+let remoteWritable = true;
 function saveDB() {
   try { fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2)); } catch (e) { console.error('local save failed:', e.message); }
   if (!REMOTE) return Promise.resolve(true);
+  if (!remoteWritable) {
+    console.error('save NOT pushed: the boot read from ' + GH_REPO + ' failed, so this run will not overwrite it');
+    return Promise.resolve(false);
+  }
   remoteChain = remoteChain
     .then(() => saveDBRemote())
     .catch(e => { console.error(e.message); return false; });
@@ -355,7 +364,7 @@ const server = http.createServer(async (req, res) => {
         price: Number(b.price) || 0,
         active: b.active !== false
       };
-      await saveDB();
+      if (!(await saveDB())) return json(res, 503, { error: 'التعديل ماتحفظش على التخزين الدائم — جرّب تاني بعد شوية.' });
       return json(res, 200, { id, course: db.courses[id] });
     }
     if (p === '/api/admin/lesson' && req.method === 'POST') {
@@ -372,7 +381,7 @@ const server = http.createServer(async (req, res) => {
         duration: Number(b.duration) || 0,
         order: Number(b.order) || Object.keys(db.lessons).length + 1
       };
-      await saveDB();
+      if (!(await saveDB())) return json(res, 503, { error: 'التعديل ماتحفظش على التخزين الدائم — جرّب تاني بعد شوية.' });
       return json(res, 200, { id, lesson: db.lessons[id] });
     }
     if (p === '/api/admin/slots' && req.method === 'POST') {
@@ -390,7 +399,7 @@ const server = http.createServer(async (req, res) => {
         db.lessons[id] = { title: prefix + ' ' + order, course, file: '', duration: 0, order };
         made.push(id);
       }
-      await saveDB();
+      if (!(await saveDB())) return json(res, 503, { error: 'التعديل ماتحفظش على التخزين الدائم — جرّب تاني بعد شوية.' });
       return json(res, 200, { created: made.length, ids: made });
     }
     if (p === '/api/admin/upload' && req.method === 'PUT') {
@@ -424,7 +433,7 @@ const server = http.createServer(async (req, res) => {
         expires: b.expires || '',
         created: new Date().toISOString().slice(0, 10)
       };
-      await saveDB();
+      if (!(await saveDB())) return json(res, 503, { error: 'التعديل ماتحفظش على التخزين الدائم — جرّب تاني بعد شوية.' });
       return json(res, 200, { code, record: db.codes[code] });
     }
     if (p === '/api/admin/code/expire' && req.method === 'POST') {
@@ -432,7 +441,7 @@ const server = http.createServer(async (req, res) => {
       const rec = db.codes[String(b.code || '').toUpperCase()];
       if (!rec) return json(res, 404, { error: 'الكود مش موجود' });
       rec.expires = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
-      await saveDB();
+      if (!(await saveDB())) return json(res, 503, { error: 'التعديل ماتحفظش على التخزين الدائم — جرّب تاني بعد شوية.' });
       return json(res, 200, { code: b.code, expires: rec.expires });
     }
     if (p === '/api/admin/code/delete' && req.method === 'POST') {
@@ -440,7 +449,7 @@ const server = http.createServer(async (req, res) => {
       const code = String(b.code || '').toUpperCase();
       if (!db.codes[code]) return json(res, 404, { error: 'الكود مش موجود' });
       delete db.codes[code];
-      await saveDB();
+      if (!(await saveDB())) return json(res, 503, { error: 'التعديل ماتحفظش على التخزين الدائم — جرّب تاني بعد شوية.' });
       return json(res, 200, { deleted: code });
     }
     return json(res, 404, { error: 'unknown admin route' });
@@ -489,7 +498,8 @@ const server = http.createServer(async (req, res) => {
         await saveDB();
       }
     } catch (e) {
-      console.error('remote data load failed, starting from local copy:', e.message);
+      remoteWritable = false;
+      console.error('remote data load failed — serving the local copy and NOT writing to ' + GH_REPO + ':', e.message);
     }
   }
   server.listen(PORT, () => console.log('مستر جو platform on http://localhost:' + PORT));
