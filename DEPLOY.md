@@ -10,7 +10,7 @@ server.js          the server: pages, code login, signed video streaming, admin 
 public/            index.html, lesson.html, admin.html, assets, fonts, KaTeX, icons, manifest, sw.js
 data/db.json       live data: courses, prices, lessons, student codes
 data/seed-db.json  the same data as a starting point, used automatically on a fresh volume
-media/             the lesson videos (the sample one, plus anything uploaded through admin)
+media/             the lesson videos uploaded through admin (empty in the repo)
 package.json       start script only, no dependencies
 .env.example       every environment variable, documented
 ```
@@ -43,7 +43,7 @@ Site on `/`, admin page on `/admin.html`. Node 18 or newer (built and tested on 
 
 **No, not by default.** Storage is two things on the local filesystem: `data/db.json` (courses, prices, lessons, codes) and `media/*.mp4` (the videos). On a host with an ephemeral filesystem — Render's free plan, Fly without a volume, Koyeb's free tier — both are wiped on every deploy, restart and (on Render) every spin-down after 15 idle minutes.
 
-What that means in practice: the courses and codes I set up would be restored from `data/seed-db.json` on the next boot, but **anything he adds afterwards is lost**, and **every uploaded video disappears**, which is the part that matters most.
+What that means in practice: on a fresh disk the server starts from `data/seed-db.json`, which holds the six grade courses with twelve empty lesson slots each and no access codes, but **anything he adds afterwards is lost**, and **every uploaded video disappears**, which is the part that matters most.
 
 Fixes, smallest first:
 
@@ -97,7 +97,7 @@ Open the URL on the phone → the install banner appears → تثبيت (Android
 
 ## 6. What breaks on a fresh host, and what to check after the first deploy
 
-- **Data and videos reset** (see section 4). The seed brings back the six grade courses and the demo code; everything he added later is gone.
+- **Data and videos reset** (see section 4). The seed brings back the six grade courses with their empty lesson slots and no access codes; everything he added later is gone.
 - **`APP_SECRET` unset** → video links die on every restart, mid-lesson, for students already watching.
 - **`ADMIN_PASSWORD` unset** → `/admin.html` is protected by `mrjoe2026`.
 - **Sessions live in memory.** Every restart or spin-down signs every student out and logs the admin out. They just re-enter their code.
@@ -120,6 +120,9 @@ the teacher adds is lost. Set these three env vars to keep it, with no card and 
 
 How it behaves once set:
 - boot reads `db.json` from the repo; every admin save writes it back as a commit
+- if that boot read fails (bad token, network, GitHub error) the run serves its local copy and
+  **never writes to the repo**, and admin saves answer 503 instead of pretending to save, so a
+  failed read can never push the bundled seed over his real data
 - an uploaded video becomes a release asset; the lesson keeps its asset id
 - playback is checked by us (code + subscription + signed link) and the bytes are streamed
   from the release asset through the server, so the phone always gets `video/mp4`
