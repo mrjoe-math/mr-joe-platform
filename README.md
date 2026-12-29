@@ -12,9 +12,9 @@ public/index.html    Landing page: hero, course cards, prices, login by code, FA
 public/lesson.html   Lesson page: video player, accumulated solution steps, files, next lessons
 public/assets/       style.css (dark board theme, RTL, Cairo font), app.js (login + player)
 public/vendor/katex  KaTeX for real math typesetting
-media/               lesson-sample.mp4 (placeholder lesson, 43.7s, 1080p30)
-data/codes.json      student access codes -> name, courses, expiry
-data/lessons.json    lesson -> course, file, duration
+media/               empty: lesson videos are uploaded through the admin page
+data/codes.json      legacy, empty: access codes live in data/db.json
+data/lessons.json    legacy, empty: lessons live in data/db.json
 tools/shots.js       Puppeteer harness: screenshots + video/readyState checks
 tools/frames.html    renders the board frames used for the placeholder video
 ```
@@ -26,7 +26,9 @@ node server.js                 # http://localhost:8080
 DEMO_LOGIN=1 node server.js    # adds /api/demo-login?code=... for screenshots only
 ```
 
-Demo code: `MJ-DEMO-2026` (works), `MJ-OLD-2025` (expired, shows the expiry message).
+No demo codes ship in the repo. `data/seed-db.json` and `data/db.json` carry the six grade
+courses with twelve empty lesson slots each and an empty `codes` map, and the sample video was
+removed, so a first boot on a fresh host shows the real (empty) platform, never a working demo login.
 
 ## What actually works (verified)
 
@@ -92,8 +94,8 @@ at 1,300 EGP/year, so use a .com for now.
 4. If he decides to sell publicly: checkout + entitlement webhook (~2 days) once the
    business side is settled.
 
-## Note on the sample video
+## Note on lesson videos
 
-`media/lesson-sample.mp4` is a placeholder rendered for this prototype, not a pipeline output.
+The placeholder video was removed from the repo so the seed carries no sample media.
 Real lessons come from /workspace/pipe as 1080p mp4 with burned-in captions; the player takes
 any mp4, or HLS once we package for R2.
