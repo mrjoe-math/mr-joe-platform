@@ -12,12 +12,6 @@
       "price": 100,
       "active": true
     },
-    "revision": {
-      "title": "مراجعة ليلة الامتحان",
-      "grade": "مراجعة",
-      "price": 80,
-      "active": false
-    },
     "p4-t2": {
       "title": "رياضيات — الصف الرابع الابتدائي — الترم الثاني",
       "grade": "4 ابتدائي",
@@ -45,11 +39,172 @@
   },
   "lessons": {
     "prep3-term2-l1": {
-      "title": "حل معادلة من الدرجة التانية بالتقسيم",
+      "title": "درس 1",
       "course": "prep3-term2",
-      "file": "lesson-sample.mp4",
-      "duration": 44,
+      "file": "",
+      "duration": 0,
       "order": 1
+    },
+    "prep3-term2-s2": {
+      "title": "درس 2",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 2
+    },
+    "prep3-term2-s3": {
+      "title": "درس 3",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 3
+    },
+    "prep3-term2-s4": {
+      "title": "درس 4",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 4
+    },
+    "prep3-term2-s5": {
+      "title": "درس 5",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 5
+    },
+    "prep3-term2-s6": {
+      "title": "درس 6",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 6
+    },
+    "prep3-term2-s7": {
+      "title": "درس 7",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 7
+    },
+    "prep3-term2-s8": {
+      "title": "درس 8",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 8
+    },
+    "prep3-term2-s9": {
+      "title": "درس 9",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 9
+    },
+    "prep3-term2-s10": {
+      "title": "درس 10",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 10
+    },
+    "prep3-term2-s11": {
+      "title": "درس 11",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 11
+    },
+    "prep3-term2-s12": {
+      "title": "درس 12",
+      "course": "prep3-term2",
+      "file": "",
+      "duration": 0,
+      "order": 12
+    },
+    "prep2-term2-s1": {
+      "title": "درس 1",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 1
+    },
+    "prep2-term2-s2": {
+      "title": "درس 2",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 2
+    },
+    "prep2-term2-s3": {
+      "title": "درس 3",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 3
+    },
+    "prep2-term2-s4": {
+      "title": "درس 4",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 4
+    },
+    "prep2-term2-s5": {
+      "title": "درس 5",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 5
+    },
+    "prep2-term2-s6": {
+      "title": "درس 6",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 6
+    },
+    "prep2-term2-s7": {
+      "title": "درس 7",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 7
+    },
+    "prep2-term2-s8": {
+      "title": "درس 8",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 8
+    },
+    "prep2-term2-s9": {
+      "title": "درس 9",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 9
+    },
+    "prep2-term2-s10": {
+      "title": "درس 10",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 10
+    },
+    "prep2-term2-s11": {
+      "title": "درس 11",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 11
+    },
+    "prep2-term2-s12": {
+      "title": "درس 12",
+      "course": "prep2-term2",
+      "file": "",
+      "duration": 0,
+      "order": 12
     },
     "p4-t2-s1": {
       "title": "درس 1",
@@ -386,192 +541,7 @@
       "file": "",
       "duration": 0,
       "order": 12
-    },
-    "prep2-term2-s1": {
-      "title": "درس 1",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 1
-    },
-    "prep2-term2-s2": {
-      "title": "درس 2",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 2
-    },
-    "prep2-term2-s3": {
-      "title": "درس 3",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 3
-    },
-    "prep2-term2-s4": {
-      "title": "درس 4",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 4
-    },
-    "prep2-term2-s5": {
-      "title": "درس 5",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 5
-    },
-    "prep2-term2-s6": {
-      "title": "درس 6",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 6
-    },
-    "prep2-term2-s7": {
-      "title": "درس 7",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 7
-    },
-    "prep2-term2-s8": {
-      "title": "درس 8",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 8
-    },
-    "prep2-term2-s9": {
-      "title": "درس 9",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 9
-    },
-    "prep2-term2-s10": {
-      "title": "درس 10",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 10
-    },
-    "prep2-term2-s11": {
-      "title": "درس 11",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 11
-    },
-    "prep2-term2-s12": {
-      "title": "درس 12",
-      "course": "prep2-term2",
-      "file": "",
-      "duration": 0,
-      "order": 12
-    },
-    "prep3-term2-s2": {
-      "title": "حل معادلة من الدرجة التانية بالتقسيم",
-      "course": "prep3-term2",
-      "file": "admin-1798295687915-lesson-sample.mp4",
-      "duration": 0,
-      "order": 2
-    },
-    "prep3-term2-s3": {
-      "title": "درس 3",
-      "course": "prep3-term2",
-      "file": "",
-      "duration": 0,
-      "order": 3
-    },
-    "prep3-term2-s4": {
-      "title": "درس 4",
-      "course": "prep3-term2",
-      "file": "",
-      "duration": 0,
-      "order": 4
-    },
-    "prep3-term2-s5": {
-      "title": "درس 5",
-      "course": "prep3-term2",
-      "file": "",
-      "duration": 0,
-      "order": 5
-    },
-    "prep3-term2-s6": {
-      "title": "درس 6",
-      "course": "prep3-term2",
-      "file": "",
-      "duration": 0,
-      "order": 6
-    },
-    "prep3-term2-s7": {
-      "title": "درس 7",
-      "course": "prep3-term2",
-      "file": "",
-      "duration": 0,
-      "order": 7
-    },
-    "prep3-term2-s8": {
-      "title": "درس 8",
-      "course": "prep3-term2",
-      "file": "",
-      "duration": 0,
-      "order": 8
-    },
-    "prep3-term2-s9": {
-      "title": "درس 9",
-      "course": "prep3-term2",
-      "file": "",
-      "duration": 0,
-      "order": 9
-    },
-    "prep3-term2-s10": {
-      "title": "درس 10",
-      "course": "prep3-term2",
-      "file": "",
-      "duration": 0,
-      "order": 10
-    },
-    "prep3-term2-s11": {
-      "title": "درس 11",
-      "course": "prep3-term2",
-      "file": "",
-      "duration": 0,
-      "order": 11
-    },
-    "prep3-term2-s12": {
-      "title": "درس 12",
-      "course": "prep3-term2",
-      "file": "",
-      "duration": 0,
-      "order": 12
-    },
-    "prep3-term2-s13": {
-      "title": "درس 13",
-      "course": "prep3-term2",
-      "file": "",
-      "duration": 0,
-      "order": 13
     }
   },
-  "codes": {
-    "MJ-DEMO-2026": {
-      "name": "طالب تجريبي",
-      "courses": [
-        "prep3-term2"
-      ],
-      "expires": "2027-06-30",
-      "created": "2026-12-26"
-    },
-    "MJ-OLD-2025": {
-      "name": "اشتراك منتهي",
-      "courses": [
-        "prep3-term2"
-      ],
-      "expires": "2026-01-01",
-      "created": "2025-09-01"
-    }
-  }
+  "codes": {}
 }
