@@ -1,6 +1,6 @@
 /* مستر جو — service worker: shell cache + offline page.
    Video and API calls are never cached: they always go to the network. */
-const CACHE = 'mj-shell-v1';
+const CACHE = 'mj-shell-v2';
 const SHELL = [
   '/', '/lesson.html', '/offline.html', '/manifest.json',
   '/assets/style.css', '/assets/app.js', '/assets/pwa.js',
